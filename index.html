@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<title>立冬祝福小程序</title>
+		<style>
+			body {
+				margin: 0;
+				padding: 0;
+				background: linear-gradient(135deg, #d6ecff, #fef6fb);
+				font-family: "Microsoft YaHei", sans-serif;
+				overflow: hidden;
+			}
+
+			.blessing {
+				position: absolute;
+				padding: 12px 18px;
+				background: rgba(255, 255, 255, 0.85);
+				border-radius: 12px;
+				box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+				font-size: 16px;
+				color: #335;
+				animation: fadeUp 3.2s ease forwards;
+				pointer-events: none;
+			}
+
+			@keyframes fadeUp {
+				0% {
+					transform: translateY(20px);
+					opacity: 0;
+				}
+
+				15% {
+					opacity: 1;
+				}
+
+				100% {
+					transform: translateY(-60px);
+					opacity: 0;
+				}
+			}
+
+			.center-box {
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				transform: translate(-50%, -50%);
+				text-align: center;
+				color: #123;
+			}
+
+			.center-box h1 {
+				font-size: 42px;
+				margin-bottom: 18px;
+			}
+
+			.overlay {
+				position: fixed;
+				inset: 0;
+				background: rgba(0, 0, 0, 0.65);
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				z-index: 99;
+			}
+
+			.overlay-content {
+				text-align: center;
+				color: #fff;
+			}
+
+			.overlay-content p {
+				margin-bottom: 18px;
+				font-size: 22px;
+				letter-spacing: 1px;
+			}
+
+			.overlay-content button {
+				background: #ff8a5c;
+				color: #fff;
+				padding: 16px 36px;
+				font-size: 20px;
+				border-radius: 60px;
+				border: none;
+				cursor: pointer;
+				transition: all .25s;
+				box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+			}
+
+			.overlay-content button:hover {
+				background: #ff7040;
+				transform: translateY(-3px);
+			}
+		</style>
+	</head>
+	<body>
+		<div class="center-box">
+			<h1>康怡欣</h1>
+			<p>愿你在这个冬季收获满满温暖。</p>
+		</div>
+
+		<div class="overlay" id="overlay">
+			<div class="overlay-content">
+				<p>To My soulmate康怡欣</p>
+				<button id="acceptBtn">接受祝福</button>
+			</div>
+		</div>
+
+		<script>
+			const blessings = [
+				"祝阿欣立冬快乐，温暖常在，笑容常开！",
+				"寒气挡不住祝福，小康天冷记得加衣欧^~^",
+				"愿这冬日的第一缕寒意，化作围绕你的浓浓暖意。",
+				"立冬到，愿小康心里不冻，生活有光。",
+				"添衣添福，添暖添笑；立冬快乐，幸福到老！",
+				"立冬吉祥，祝康怡欣收获满满，心境如春。",
+				"冬至未至，祝福先行；愿你岁月无恙，温暖同行。",
+				"冬来风景新，愿小康幸福如雪花纷飞，落满心田。",
+				"立冬刚至，愿小康所有的努力都能结出甜蜜果实。",
+				"愿你在寒冷的季节里收获热腾腾的小确幸。",
+				"祝愿小康天天开心，没有烦恼"
+			];
+
+			let timer = null;
+			const overlay = document.getElementById("overlay");
+			const acceptBtn = document.getElementById("acceptBtn");
+
+			acceptBtn.addEventListener("click", () => {
+				overlay.style.display = "none";
+				spawnBlessing();
+				timer = setInterval(spawnBlessing, 600);
+			});
+
+			function spawnBlessing() {
+				const div = document.createElement("div");
+				div.className = "blessing";
+				div.textContent = blessings[Math.floor(Math.random() * blessings.length)];
+				const x = Math.random() * (window.innerWidth - 200);
+				const y = Math.random() * (window.innerHeight - 120);
+				div.style.left = `${x}px`;
+				div.style.top = `${y}px`;
+				document.body.appendChild(div);
+				setTimeout(() => div.remove(), 3200);
+			}
+		</script>
+	</body>
+</html>
